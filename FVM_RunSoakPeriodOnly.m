@@ -80,21 +80,21 @@ thermistor_top = round(thermistor_top_pos / dz);
 len = round(Heater_length / dr);
 heater_rad = round(Heater_width / dz);
 i_center = round(Nr/4);
-q_heater = 4500; % Power per heater [W]
+q_heater = 6000; % Power per heater [W]
 % volume_heated = length(1:heater_rad)*length(1:len)*dz*dr;
 volume_heated = (Heater_length*(Heater_width/2)^2*pi);
 q_vols = q_heater / (volume_heated); % Volumetric heat rate
 
 %% Control thresholds
 % Upper Controller variables
-T_upper_setPoint = 324.15; % 51°C
-hysteresis = 2; % 2°C
+T_upper_setPoint = 334.15; % 61°C
+hysteresis = 1; % 1°C
 T_upper_setPoint_Offset = T_upper_setPoint - hysteresis;
-T_upper_differential = 5; % 5°C
+T_upper_differential = 8; % 8°C
 % Lower controller variables
-T_lower_setPoint = 323.15; % 50°C
+T_lower_setPoint = 333.15; % 60°C
 T_lower_setPoint_Offset = T_lower_setPoint - hysteresis;
-T_lower_differential = 7; % 7°C
+T_lower_differential = 9; % 9°C
 % Control switch default
 heater_top_on = false;
 heater_bot_on = false;
